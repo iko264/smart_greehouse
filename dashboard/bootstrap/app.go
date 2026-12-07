@@ -47,6 +47,8 @@ func NewApp() *fiber.App {
 		ViewsLayout:       "layouts/main",
 		PassLocalsToViews: true,
 		ErrorHandler:      errorHandler,
+		TrustProxy: true,
+    	TrustProxyConfig: fiber.TrustProxyConfig{Private: true},
 	})
 
 	// 3. File statis (v3: lewat middleware static). Dipasang sebelum middleware lain

@@ -7,6 +7,7 @@ import (
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
+	"time"
 )
 
 // DB dipakai di seluruh aplikasi.
@@ -30,6 +31,11 @@ func ConnectDatabase() {
 		log.Fatalf("Gagal terhubung ke database: %v", err)
 	}
 
+	sqlDB, _ := db.DB()
+	sqlDB.SetMaxOpenConns(5)
+	sqlDB.SetMaxIdleConns(2)
+	sqlDB.SetConnMaxLifetime(30 * time.Minute)
+	
 	DB = db
 	log.Println("Database terhubung")
 }

@@ -11,5 +11,6 @@ import (
 func main() {
 	app := bootstrap.NewApp()
 
-	log.Fatal(app.Listen(":" + config.Env("APP_PORT", "3000")))
+	port := config.Env("PORT", config.Env("APP_PORT", "3000"))
+	log.Fatal(app.Listen(":" + port))
 }
