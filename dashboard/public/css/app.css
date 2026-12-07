@@ -1,60 +1,180 @@
+/* ============================================================
+   Smart Greenhouse · Tema Hijau Coklat Susu
+   ============================================================ */
+:root {
+  --gh-milk: #faf6ef;
+  --gh-milk-2: #f2eadf;
+  --gh-surface: #fffdf9;
+  --gh-border: #e9ddce;
+  --gh-ink: #43392f;
+  --gh-muted: #8d7f71;
+
+  --gh-green: #4f6f52;
+  --gh-green-dark: #3c5541;
+  --gh-green-soft: #e9f0e5;
+
+  --gh-brown: #8a6a4f;
+  --gh-brown-dark: #6d523d;
+  --gh-brown-soft: #f2e8db;
+
+  --gh-honey: #c99a4b;
+  --gh-sage: #6f8f7f;
+  --gh-terracotta: #b5714f;
+
+  --bs-body-bg: var(--gh-milk);
+  --bs-body-color: var(--gh-ink);
+  --bs-secondary-color: var(--gh-muted);
+  --bs-border-color: var(--gh-border);
+  --bs-link-color: var(--gh-green);
+  --bs-link-hover-color: var(--gh-green-dark);
+}
+
 body {
-  background: #f4f6f8;
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--gh-ink);
+  background:
+    radial-gradient(1000px 520px at 100% -10%, rgba(79, 111, 82, 0.08), transparent 60%),
+    radial-gradient(800px 460px at -10% 110%, rgba(138, 106, 79, 0.09), transparent 60%),
+    var(--gh-milk);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Warna teks & badge ---------- */
+.text-terracotta { color: var(--gh-terracotta) !important; }
+.text-sage { color: var(--gh-sage) !important; }
+.text-leaf { color: var(--gh-green) !important; }
+.text-honey { color: var(--gh-honey) !important; }
+
+.badge.text-bg-success { background-color: var(--gh-green) !important; color: #fff !important; }
+.badge.text-bg-secondary { background-color: #a99a8b !important; color: #fff !important; }
+.badge.text-bg-light { background-color: var(--gh-milk-2) !important; color: var(--gh-brown-dark) !important; }
+.badge.text-bg-warning { background-color: var(--gh-honey) !important; color: #fff !important; }
+.badge.text-bg-danger { background-color: var(--gh-terracotta) !important; color: #fff !important; }
+
+/* ---------- Navigasi atas ---------- */
+.app-navbar {
+  min-height: 60px;
+  background-color: var(--gh-green-dark);
+  border-bottom: 3px solid var(--gh-brown);
+}
+
+.app-navbar .navbar-brand {
+  color: #fbf7f0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.app-navbar .navbar-brand i { color: #e6d6bd; }
+
+.app-navbar .btn-outline-light {
+  --bs-btn-color: #f5eee3;
+  --bs-btn-border-color: rgba(245, 238, 227, 0.35);
+  --bs-btn-hover-bg: rgba(255, 255, 255, 0.12);
+  --bs-btn-hover-border-color: rgba(245, 238, 227, 0.5);
+  --bs-btn-active-bg: rgba(255, 255, 255, 0.18);
 }
 
 /* ---------- Layout ---------- */
 .app-shell {
   display: flex;
-  min-height: calc(100vh - 56px);
+  min-height: calc(100vh - 63px);
 }
 
 .app-main {
   flex: 1;
   min-width: 0;
-  padding: 1.5rem;
+  padding: 1.75rem;
 }
 
 .app-sidebar {
-  --bs-offcanvas-width: 240px;
+  --bs-offcanvas-width: 250px;
+  background-color: var(--gh-surface);
 }
 
 @media (min-width: 992px) {
   .app-sidebar {
     flex: 0 0 240px;
-    background-color: #fff !important;
-    border-right: 1px solid #dee2e6;
+    background-color: var(--gh-surface) !important;
+    position: sticky;
+    top: 63px;
+    align-self: flex-start;
+    height: calc(100vh - 63px);
+    overflow-y: auto;
+    border-right: 1px solid var(--gh-border);
   }
   .app-sidebar .offcanvas-body {
-    padding: 1rem;
+    padding: 1.1rem 0.85rem;
   }
+}
+
+.app-sidebar .offcanvas-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gh-muted);
 }
 
 .app-sidebar .nav-link {
-  color: #495057;
-  border-radius: 0.5rem;
+  color: #6f6357;
+  font-weight: 500;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.7rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-sidebar .nav-link:hover {
+  background-color: var(--gh-brown-soft);
+  color: var(--gh-brown-dark);
 }
 
 .app-sidebar .nav-link.active {
-  background-color: #198754;
+  background-color: var(--gh-green);
   color: #fff;
+  box-shadow: 0 4px 12px rgba(79, 111, 82, 0.28);
 }
+
+.app-sidebar .nav-link.active i { color: #ecdfc9; }
 
 /* ---------- Kartu & grafik ---------- */
 .card {
-  border: 0;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-  border-radius: 0.75rem;
+  background-color: var(--gh-surface);
+  border: 1px solid var(--gh-border);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(109, 82, 61, 0.04), 0 10px 26px rgba(109, 82, 61, 0.05);
 }
 
 .card-header,
 .card-footer {
-  border-color: #eef0f2;
+  border-color: var(--gh-border);
+}
+
+.card > .card-header.bg-white,
+.card > .card-footer.bg-white {
+  background-color: transparent !important;
+}
+
+.card-header {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.sensor-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sensor-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(109, 82, 61, 0.11);
 }
 
 .sensor-value {
   font-size: 2rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--gh-green-dark);
 }
 
 .chart-wrap {
@@ -70,22 +190,183 @@ body {
   cursor: pointer;
 }
 
+/* ---------- Tombol ---------- */
+.btn {
+  border-radius: 0.65rem;
+  font-weight: 500;
+}
+
+.btn-success {
+  --bs-btn-bg: var(--gh-green);
+  --bs-btn-border-color: var(--gh-green);
+  --bs-btn-hover-bg: var(--gh-green-dark);
+  --bs-btn-hover-border-color: var(--gh-green-dark);
+  --bs-btn-active-bg: var(--gh-green-dark);
+  --bs-btn-active-border-color: var(--gh-green-dark);
+  --bs-btn-disabled-bg: var(--gh-green);
+  --bs-btn-disabled-border-color: var(--gh-green);
+  box-shadow: 0 4px 12px rgba(79, 111, 82, 0.22);
+}
+
+.btn-outline-success {
+  --bs-btn-color: var(--gh-green);
+  --bs-btn-border-color: var(--gh-green);
+  --bs-btn-hover-bg: var(--gh-green);
+  --bs-btn-hover-border-color: var(--gh-green);
+  --bs-btn-active-bg: var(--gh-green-dark);
+  --bs-btn-active-border-color: var(--gh-green-dark);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--gh-brown);
+  --bs-btn-border-color: #d9c9b8;
+  --bs-btn-hover-bg: var(--gh-brown-soft);
+  --bs-btn-hover-color: var(--gh-brown-dark);
+  --bs-btn-hover-border-color: #cdb9a4;
+  --bs-btn-active-bg: var(--gh-brown);
+  --bs-btn-active-border-color: var(--gh-brown);
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--gh-terracotta);
+  --bs-btn-border-color: var(--gh-terracotta);
+  --bs-btn-hover-bg: var(--gh-terracotta);
+  --bs-btn-hover-border-color: var(--gh-terracotta);
+  --bs-btn-active-bg: #9c6043;
+  --bs-btn-active-border-color: #9c6043;
+}
+
+/* ---------- Form ---------- */
+.form-control,
+.form-select {
+  background-color: var(--gh-surface);
+  border-color: var(--gh-border);
+  border-radius: 0.65rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--gh-ink);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--gh-green);
+  box-shadow: 0 0 0 0.2rem rgba(79, 111, 82, 0.15);
+}
+
+.form-label {
+  color: var(--gh-brown-dark);
+  font-weight: 500;
+}
+
+.form-check-input { border-color: #d9c9b8; }
+.form-check-input:checked { background-color: var(--gh-green); border-color: var(--gh-green); }
+.form-check-input:focus { border-color: var(--gh-green); box-shadow: 0 0 0 0.2rem rgba(79, 111, 82, 0.15); }
+
+/* ---------- Progres ---------- */
+.progress {
+  background-color: var(--gh-milk-2);
+  border-radius: 999px;
+}
+
+.progress-bar { border-radius: 999px; }
+.progress-bar.bg-warning { background: linear-gradient(90deg, #dcb36c, var(--gh-honey)) !important; }
+.progress-bar.bg-primary { background: linear-gradient(90deg, #8fae9d, var(--gh-green)) !important; }
+
+/* ---------- Tabel ---------- */
+.table {
+  --bs-table-color: var(--gh-ink);
+  --bs-table-border-color: var(--gh-border);
+}
+
+.table > thead.table-light {
+  --bs-table-bg: var(--gh-milk-2);
+  --bs-table-color: var(--gh-brown-dark);
+}
+
+.table thead th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table-striped { --bs-table-striped-bg: rgba(138, 106, 79, 0.045); }
+
+/* ---------- Tab & dropdown ---------- */
+.nav-tabs { --bs-nav-tabs-border-color: var(--gh-border); }
+
+.nav-tabs .nav-link {
+  color: var(--gh-muted);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-weight: 500;
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--gh-brown-dark);
+  border-bottom-color: var(--gh-border);
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--gh-green-dark);
+  background: transparent;
+  border-bottom-color: var(--gh-green);
+  font-weight: 600;
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--gh-surface);
+  --bs-dropdown-border-color: var(--gh-border);
+  --bs-dropdown-link-hover-bg: var(--gh-brown-soft);
+  --bs-dropdown-link-active-bg: var(--gh-green);
+  border-radius: 0.8rem;
+}
+
+/* ---------- Alert ---------- */
+.alert-success {
+  background-color: var(--gh-green-soft);
+  border-color: #cfdec9;
+  color: var(--gh-green-dark);
+}
+
+.alert-danger {
+  background-color: #f8e8e1;
+  border-color: #eed3c7;
+  color: #8a4a33;
+}
+
 /* ---------- Login & halaman error ---------- */
 .login-wrap {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: 1.5rem;
+  background:
+    radial-gradient(900px 500px at 0% 0%, rgba(79, 111, 82, 0.10), transparent 55%),
+    radial-gradient(700px 450px at 100% 100%, rgba(138, 106, 79, 0.13), transparent 55%),
+    var(--gh-milk);
 }
 
 .login-card {
   width: 100%;
-  max-width: 400px;
+  max-width: 410px;
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 60px rgba(109, 82, 61, 0.13);
 }
 
-@media (max-width: 575.98px) {
-  .app-main {
-    padding: 1rem;
-  }
+.brand-mark {
+  width: 68px;
+  height: 68px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--gh-green-soft);
+  color: var(--gh-green);
+  font-size: 2rem;
+}
+
+@media (max-width: 991.98px) {
+  .app-main { padding: 1.25rem 1rem; }
 }

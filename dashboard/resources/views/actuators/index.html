@@ -1,8 +1,5 @@
 <div class="mb-4">
   <h1 class="h4 mb-0">Kontrol Aktuator</h1>
-  <div class="text-muted small">
-    Perintah dikirim ke ESP32 lewat MQTT. Pilih <b>Otomatis</b> agar aktuator dikendalikan aturan di menu Otomasi.
-  </div>
 </div>
 
 <div class="row g-3 mb-4">
@@ -12,7 +9,7 @@
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-start mb-3">
           <div class="d-flex align-items-center gap-3">
-            <i class="bi {{.Icon}} display-6 text-success"></i>
+            <i class="bi {{.Icon}} display-6 text-leaf"></i>
             <div>
               <div class="fw-semibold fs-5">{{.Name}}</div>
               <span class="badge actuator-state {{if .State}}text-bg-success{{else}}text-bg-secondary{{end}}" data-code="{{.Code}}">{{if .State}}ON{{else}}OFF{{end}}</span>
@@ -24,7 +21,6 @@
           </div>
         </div>
 
-        <div class="small text-muted mb-2">Mode kontrol</div>
         <div class="btn-group w-100" role="group">
           <button type="button" class="btn btn-outline-success mode-btn {{if eq .Mode "manual"}}active{{end}}" data-code="{{.Code}}" data-mode="manual">
             <i class="bi bi-hand-index me-1"></i>Manual
@@ -35,7 +31,7 @@
         </div>
       </div>
       <div class="card-footer bg-white small text-muted">
-        Topic: <code>{{.Code}}</code> &middot; Diperbarui {{formatTime .UpdatedAt}}
+        Diperbarui {{formatTime .UpdatedAt}}
       </div>
     </div>
   </div>

@@ -26,15 +26,15 @@ type SensorInfo struct {
 	Label    string
 	Unit     string
 	Icon     string // class Bootstrap Icons
-	Color    string // warna Bootstrap (danger, primary, ...)
+	Color    string // class warna tema (lihat public/css/app.css)
 	Decimals int
 }
 
 var Sensors = []SensorInfo{
-	{Code: "temperature", Label: "Suhu Udara", Unit: "°C", Icon: "bi-thermometer-half", Color: "danger", Decimals: 1},
-	{Code: "humidity", Label: "Kelembapan Udara", Unit: "%", Icon: "bi-droplet", Color: "primary", Decimals: 1},
-	{Code: "soil", Label: "Kelembapan Tanah", Unit: "%", Icon: "bi-moisture", Color: "success", Decimals: 0},
-	{Code: "light", Label: "Intensitas Cahaya", Unit: "lux", Icon: "bi-brightness-high", Color: "warning", Decimals: 0},
+	{Code: "temperature", Label: "Suhu Udara", Unit: "°C", Icon: "bi-thermometer-half", Color: "terracotta", Decimals: 1},
+	{Code: "humidity", Label: "Kelembapan Udara", Unit: "%", Icon: "bi-droplet", Color: "sage", Decimals: 1},
+	{Code: "soil", Label: "Kelembapan Tanah", Unit: "%", Icon: "bi-moisture", Color: "leaf", Decimals: 0},
+	{Code: "light", Label: "Intensitas Cahaya", Unit: "lux", Icon: "bi-brightness-high", Color: "honey", Decimals: 0},
 }
 
 func SensorByCode(code string) (SensorInfo, bool) {

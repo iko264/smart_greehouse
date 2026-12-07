@@ -138,7 +138,7 @@ Log aplikasi ditulis ke stdout dan `storage/logs/app.log`.
 ### Otomasi di Perangkat
 
 - **Pompa**: menyala saat kelembapan tanah < 30%, berhenti di > 45%. Dosis siram 5 detik, jeda antar siram 30 detik, batas maksimum 6x/hari.
-- **Kipas 1**: menyala saat suhu > 32°C, mati di < 30°C. **Kipas 2** menyala jika suhu belum turun ≥ 1°C setelah 30 detik.
+- **Kipas 1**: menyala saat suhu > 32°C, mati di < 30°C. **Kipas 2** menyala jika suhu belum turun ≥ 1°C setelah 10 detik.
 - **Grow light**: mengikuti LDR (dengan debounce 10 detik) pada jendela jam 06:00–22:00 WIB, mencapai target durasi cahaya harian (default 16 jam).
 - Saat menerima perintah manual dari server, threshold lokal aktuator terkait dinonaktifkan sementara agar tidak bentrok.
 - Data rekap harian disimpan ke EEPROM sebagai cadangan saat offline; otomasi lokal tetap berjalan meskipun MQTT/WiFi terputus.

@@ -7,8 +7,8 @@
 #include <EEPROM.h>
 #include <time.h>
 
-const char* WIFI_SSID = "";
-const char* WIFI_PASS = "32478044";
+const char* WIFI_SSID = "hammed";
+const char* WIFI_PASS = "kudalari";
 
 const char* MQTT_HOST   = "broker.hivemq.com";
 const int   MQTT_PORT   = 1883;
@@ -42,8 +42,8 @@ const unsigned long JEDA_SIRAM_MS   = 30UL * 1000UL;
 const bool TES_POMPA_SAAT_BOOT = false;
 
 const float KIPAS_TURUN_MIN = 1.0;
-const unsigned long KIPAS2_TUNGGU_MS     = 30UL * 1000UL; // 30 detik sebelum kipas 2 menyala
-const unsigned long KIPAS_CEK_PERCUMA_MS = 30UL * 1000UL;
+const unsigned long KIPAS2_TUNGGU_MS     = 10UL * 1000UL; // 10 detik sebelum kipas 2 menyala
+const unsigned long KIPAS_CEK_PERCUMA_MS = 10UL * 1000UL;
 
 const unsigned long JAM_LAMPU_MULAI   = 6;
 const unsigned long JAM_LAMPU_SELESAI = 22;
@@ -623,7 +623,6 @@ void logikaKipas2Auto() {
         Serial.println("Suhu belum turun >= 1C setelah 30 detik -> Menyalakan Kipas 2");
         kipas2Set(true);
       } else {
-        // Suhu berhasil turun >= 1C, perbarui suhu patokan & reset timer 30 detik berikutnya
         tKipasMulai = millis();
         suhuAwalKipas = suhu;
       }
@@ -764,10 +763,10 @@ void setup() {
   pinMode(RELAY_KIPAS, OUTPUT);
   pinMode(RELAY_KIPAS2, OUTPUT);
 
-  digitalWrite(RELAY_POMPA, RELAY_OFF);
-  digitalWrite(RELAY_LAMPU, RELAY_OFF);
-  digitalWrite(RELAY_KIPAS, RELAY_OFF);
-  digitalWrite(RELAY_KIPAS2, RELAY_OFF);
+ // digitalWrite(RELAY_POMPA, RELAY_OFF);
+ // digitalWrite(RELAY_LAMPU, RELAY_OFF);
+ // digitalWrite(RELAY_KIPAS, RELAY_OFF);
+ // digitalWrite(RELAY_KIPAS2, RELAY_OFF);
 
   pinMode(SOIL_POWER, OUTPUT);
   digitalWrite(SOIL_POWER, LOW);

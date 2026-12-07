@@ -1,12 +1,10 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-  <div>
-    <h1 class="h4 mb-0">Dashboard</h1>
-    <div class="text-muted small">
-      Data terakhir:
-      <span id="last-update" {{if .hasData}}data-time="{{.latest.CreatedAt.Format "2006-01-02T15:04:05Z07:00"}}"{{end}}>
-        {{if .hasData}}{{formatTime .latest.CreatedAt}}{{else}}belum ada data{{end}}
-      </span>
-    </div>
+  <h1 class="h4 mb-0">Dashboard</h1>
+  <div class="small text-muted">
+    Terakhir:
+    <span id="last-update" {{if .hasData}}data-time="{{.latest.CreatedAt.Format "2006-01-02T15:04:05Z07:00"}}"{{end}}>
+      {{if .hasData}}{{formatTime .latest.CreatedAt}}{{else}}belum ada data{{end}}
+    </span>
   </div>
 </div>
 
@@ -38,9 +36,8 @@
   <!-- Widget Manajemen Cahaya & Penyiraman Harian -->
   <div class="col-lg-6">
     <div class="card h-100">
-      <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
-        <span><i class="bi bi-sun me-1 text-warning"></i>Manajemen Cahaya Harian</span>
-        <span class="badge text-bg-light border">Auto-reset 00:00 WIB</span>
+      <div class="card-header bg-white">
+        <i class="bi bi-sun me-2 text-honey"></i>Manajemen Cahaya
       </div>
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -48,26 +45,25 @@
             <span class="display-6 fw-semibold" id="light-hours">-</span>
             <span class="text-muted">/ <span id="light-target-label">16</span> jam</span>
           </div>
-          <i class="bi bi-brightness-high fs-1 text-warning opacity-25"></i>
+          <i class="bi bi-brightness-high fs-1 text-honey opacity-25"></i>
         </div>
-        <div class="progress mb-2" style="height: 10px;">
+        <div class="progress mb-3" style="height: 10px;">
           <div class="progress-bar bg-warning" id="light-progress" role="progressbar" style="width: 0%;"></div>
         </div>
-        <div class="small text-muted mb-3">Jam aktif grow light: <b>06:00&ndash;22:00 WIB</b></div>
 
         <form id="limits-form" class="row g-2 align-items-end">
           <div class="col-auto flex-grow-1">
-            <label class="form-label small mb-1" for="light-target-input">Target jam cahaya harian</label>
+            <label class="form-label small mb-1" for="light-target-input">Target cahaya (jam)</label>
             <input type="number" class="form-control" id="light-target-input" name="light_target_hours"
                    min="1" max="24" step="0.5" value="16" required>
           </div>
           <div class="col-auto">
-            <label class="form-label small mb-1" for="max-water-input">Batas siram / hari</label>
+            <label class="form-label small mb-1" for="max-water-input">Batas siram/hari</label>
             <input type="number" class="form-control" id="max-water-input" name="max_watering_per_day"
                    min="1" max="50" step="1" value="6" required>
           </div>
           <div class="col-auto">
-            <button type="submit" class="btn btn-success" id="limits-save">Save Settings</button>
+            <button type="submit" class="btn btn-success" id="limits-save">Simpan</button>
           </div>
         </form>
       </div>
@@ -77,9 +73,8 @@
   <!-- Card Batas Penyiraman -->
   <div class="col-lg-6">
     <div class="card h-100">
-      <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
-        <span><i class="bi bi-droplet-half me-1 text-primary"></i>Batas Penyiraman Harian</span>
-        <span class="badge text-bg-light border">hari ini</span>
+      <div class="card-header bg-white">
+        <i class="bi bi-droplet-half me-2 text-sage"></i>Batas Penyiraman
       </div>
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -87,13 +82,10 @@
             <span class="display-6 fw-semibold" id="water-count">-</span>
             <span class="text-muted">/ <span id="water-max-label">6</span> x siram</span>
           </div>
-          <i class="bi bi-moisture fs-1 text-primary opacity-25"></i>
+          <i class="bi bi-moisture fs-1 text-sage opacity-25"></i>
         </div>
-        <div class="progress mb-3" style="height: 10px;">
+        <div class="progress" style="height: 10px;">
           <div class="progress-bar bg-primary" id="water-progress" role="progressbar" style="width: 0%;"></div>
-        </div>
-        <div class="small text-muted">
-          Counter total siram otomatis hari ini
         </div>
       </div>
     </div>
@@ -104,7 +96,7 @@
   <!-- Grafik -->
   <div class="col-lg-8">
     <div class="card h-100">
-      <div class="card-header bg-white fw-semibold">Suhu, Kelembapan Udara &amp; Tanah (live)</div>
+      <div class="card-header bg-white fw-semibold">Suhu, Kelembapan &amp; Tanah</div>
       <div class="card-body">
         <div class="chart-wrap">
           <canvas data-keys="temperature,humidity,soil"></canvas>
@@ -124,7 +116,7 @@
         {{range .actuators}}
         <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
           <div class="d-flex align-items-center gap-2">
-            <i class="bi {{.Icon}} fs-4 text-success"></i>
+            <i class="bi {{.Icon}} fs-4 text-leaf"></i>
             <div>
               <div class="fw-medium">{{.Name}}</div>
               <span class="badge text-bg-light border actuator-mode" data-code="{{.Code}}">{{if eq .Mode "auto"}}Otomatis{{else}}Manual{{end}}</span>
@@ -143,7 +135,7 @@
 
 <!-- Ringkasan 24 jam (dihitung MySQL) -->
 <div class="card">
-  <div class="card-header bg-white fw-semibold">Ringkasan 24 Jam Terakhir</div>
+  <div class="card-header bg-white fw-semibold">Ringkasan 24 Jam</div>
   <div class="table-responsive">
     <table class="table table-sm align-middle mb-0">
       <thead class="table-light">

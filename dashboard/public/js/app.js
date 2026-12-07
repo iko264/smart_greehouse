@@ -5,10 +5,10 @@
   // Konfigurasi sensor (samakan dengan support.Sensors di app/support/helper.go)
   // ---------------------------------------------------------------------------
   const SENSORS = {
-    temperature: { label: 'Suhu', unit: '°C', decimals: 1, color: '#dc3545' },
-    humidity: { label: 'Kelembapan Udara', unit: '%', decimals: 1, color: '#0d6efd' },
-    soil: { label: 'Kelembapan Tanah', unit: '%', decimals: 0, color: '#198754' },
-    light: { label: 'Cahaya', unit: 'lux', decimals: 0, color: '#d39e00' },
+    temperature: { label: 'Suhu', unit: '°C', decimals: 1, color: '#b5714f' },
+    humidity: { label: 'Kelembapan Udara', unit: '%', decimals: 1, color: '#6f8f7f' },
+    soil: { label: 'Kelembapan Tanah', unit: '%', decimals: 0, color: '#4f6f52' },
+    light: { label: 'Cahaya', unit: 'lux', decimals: 0, color: '#c99a4b' },
   };
 
   const OFFLINE_AFTER_MS = 30000; // tidak ada data > 30 detik = perangkat dianggap offline
@@ -106,15 +106,15 @@
       }));
 
       if (single) {
-        // Titik anomali (|z| >= ambang) diberi bulatan merah
-        datasets[0].pointBackgroundColor = '#dc3545';
+        // Titik anomali (|z| >= ambang) diberi bulatan terracotta
+        datasets[0].pointBackgroundColor = '#b5714f';
         datasets[0].pointRadius = (ctx) => (ctx.chart.$anomaly?.[ctx.dataIndex] ? 5 : 0);
 
         // Garis putus-putus = moving average
         datasets.push({
           label: 'Moving average',
           data: [],
-          borderColor: '#6c757d',
+          borderColor: '#a08d7a',
           borderDash: [6, 4],
           borderWidth: 2,
           pointRadius: 0,
@@ -131,8 +131,11 @@
           maintainAspectRatio: false,
           animation: false,
           interaction: { mode: 'index', intersect: false },
-          plugins: { legend: { display: true, position: 'bottom' } },
-          scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 6 } } },
+          plugins: { legend: { display: true, position: 'bottom', labels: { color: '#8d7f71', usePointStyle: true, boxWidth: 8 } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 6, color: '#8d7f71' } },
+            y: { grid: { color: 'rgba(138, 106, 79, 0.08)' }, ticks: { color: '#8d7f71' } },
+          },
         },
       });
       chart.$anomaly = []; // status anomali per titik (sejajar dengan labels)

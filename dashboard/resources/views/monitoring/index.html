@@ -1,10 +1,7 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-  <div>
-    <h1 class="h4 mb-0">Monitoring</h1>
-    <div class="text-muted small">Grafik tiap sensor, ter-update otomatis saat data baru masuk.</div>
-  </div>
+  <h1 class="h4 mb-0">Monitoring</h1>
   <div class="d-flex align-items-center gap-2">
-    <label for="range-select" class="form-label mb-0 small text-muted">Tampilkan</label>
+    <label for="range-select" class="form-label mb-0 small">Tampilkan</label>
     <select id="range-select" class="form-select form-select-sm w-auto">
       <option value="30">30 data terakhir</option>
       <option value="60">60 data terakhir</option>
@@ -28,8 +25,8 @@
         </div>
       </div>
       <div class="card-footer bg-white small text-muted" data-stats="{{.Code}}">
-        Terendah <b data-k="min">-</b> &middot; Rata-rata <b data-k="avg">-</b> &middot; Tertinggi <b data-k="max">-</b> {{.Unit}}
-        <div class="small text-muted mt-1" data-analysis="{{.Code}}">
+        Min <b data-k="min">-</b> &middot; Rata-rata <b data-k="avg">-</b> &middot; Maks <b data-k="max">-</b> {{.Unit}}
+        <div class="mt-1" data-analysis="{{.Code}}">
           MA <b data-k="ma">-</b> &middot; z <b data-k="z">-</b>
           <span class="badge text-bg-danger d-none" data-k="flag">Anomali</span>
         </div>
